@@ -208,7 +208,7 @@ async function delName(n) {
 function showList() {
   const sub = h("p", { class: "sub" }),
     grid = h("div", { class: "grid" });
-  app.replaceChildren(h("h1", {}, "سيكريت سانتا 🎅"), sub, grid);
+  app.replaceChildren(h("h1", {}, "عجلة سانتا🎅"), sub, grid);
   refresh = () => {
     const list = names();
     // sub.textContent = `اختار اسمك من القايمة (اختيروا ${list.filter((n) => players[n].claimed).length} من ${list.length})`;
