@@ -159,7 +159,7 @@ async function act(kind) {
     return ps;
   });
   if (!(r.committed && ok)) {
-    toast("مفيش اسم متاح دلوقتي، جرّبي كمان شوية");
+    toast("مش فاضل غير الاسم دة, دخلت/ي متأخر");
     return false;
   }
   return r.snapshot.val()[me].receiver || true;
