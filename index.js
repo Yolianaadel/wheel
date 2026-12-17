@@ -42,7 +42,7 @@ const $ = (s) => document.querySelector(s),
 let players = null,
   me = null,
   token = "",
-  adminOk = false,
+  adminOk = localStorage.getItem("ss_admin") === ADMIN_HASH,
   opened = false,
   hide = false,
   refresh = () => {};
@@ -232,7 +232,7 @@ function ask(n) {
       "div",
       {},
       h("h2", {}, `كل سنة و انت طيب يا  ${n} Happy New Year 🎉`),
-    //   h("p", {}, "بعد ما تأكد مش هتقدري تغيريه."),
+      //   h("p", {}, "بعد ما تأكد مش هتقدري تغيريه."),
       btn("يلا نختار", false, () => {
         o.remove();
         claim(n);
@@ -381,8 +381,7 @@ function showGift() {
     if (!show) return;
     if (!p.confirmed) {
       btns.append(btn("تمام، أكّد", false, () => act("confirm")));
-      if (!p.rerolled)
-        btns.append(btn("اعد اللف", true, () => run("reroll")));
+      if (!p.rerolled) btns.append(btn("اعد اللف", true, () => run("reroll")));
     }
   };
   wrap.onclick = async () => {
@@ -436,6 +435,7 @@ function showAdmin() {
     body,
     btn("تسجيل خروج", true, () => {
       adminOk = false;
+      localStorage.removeItem("ss_admin");
       route();
     }),
   );
@@ -507,8 +507,11 @@ function adminLogin() {
         try {
           if ((await sha(pw.value)) === ADMIN_HASH) {
             adminOk = true;
+            localStorage.setItem('ss_admin', ADMIN_HASH);
             route();
-          } else err.textContent = "الباسورد غلط";
+          } else {
+            err.textContent = "الباسورد غلط";
+          }
         } catch {
           err.textContent = "افتحي الموقع من اللينك (https) مش من الملف مباشرة";
         }
@@ -524,7 +527,6 @@ function adminLogin() {
 /* ---------- التوجيه والتشغيل ---------- */
 function route() {
   refresh = () => {};
-  if (location.hash !== "#admin") adminOk = false;
   if (location.hash === "#admin") return showAdmin();
   me ? showGift() : showList();
 }
