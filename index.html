@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>سيكريت سانتا 🎅</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;800&family=Aref+Ruqaa:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="snow"></canvas>
+    <svg id="tree" viewBox="0 0 100 135" aria-hidden="true">
+      <rect x="43" y="116" width="14" height="16" rx="2" fill="#6b3f1d" />
+      <g
+        fill="#f2c15b"
+        stroke="#f2c15b"
+        stroke-width="6"
+        stroke-linejoin="round"
+      >
+        <polygon points="50,18 78,62 22,62" />
+        <polygon points="50,40 86,90 14,90" />
+        <polygon points="50,64 94,118 6,118" />
+      </g>
+      <polygon points="50,18 78,62 22,62" fill="#1f8a4c" />
+      <polygon points="50,40 86,90 14,90" fill="#18793f" />
+      <polygon points="50,64 94,118 6,118" fill="#126a35" />
+      <polygon
+        points="50,2 54,12 65,12 56,19 60,30 50,23 40,30 44,19 35,12 46,12"
+        fill="#f2c15b"
+      />
+      <g id="lights"></g>
+    </svg>
+    <main id="app"></main>
+    <div id="toast" hidden></div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="index.js"></script>
+  </body>
+</html>
