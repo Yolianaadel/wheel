@@ -380,9 +380,9 @@ function showGift() {
     btns.replaceChildren();
     if (!show) return;
     if (!p.confirmed) {
-      btns.append(btn("تمام، هجيب هدية 🎁", false, () => act("confirm")));
+      btns.append(btn("تمام، أكّد", false, () => act("confirm")));
       if (!p.rerolled)
-        btns.append(btn("غيّر الاسم (مرة واحدة)", true, () => run("reroll")));
+        btns.append(btn("اعد اللف", true, () => run("reroll")));
     }
   };
   wrap.onclick = async () => {
